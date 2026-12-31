@@ -14,8 +14,7 @@ EAS holds the signing key and increases `versionCode`. Local builds are describe
    git remote add origin https://github.com/AKChumba/sudoku.git
    git push -u origin kitocha:main
    ```
-2. **EAS project**: `npx eas-cli login`, then `npx eas-cli init`. Because the config is `app.config.ts`, add the
-   printed id by hand: `extra: { eas: { projectId: '...' }, ... }` (and `owner` if asked). Commit.
+2. **EAS project**: done (`@alvankc/sudoku`, id in `app.config.ts`).
 3. **Production variables** (AdMob IDs from [ADMOB.md](ADMOB.md)), once per name:
    ```powershell
    npx eas-cli env:create --environment production --name ADMOB_APP_ID --value "ca-app-pub-..." --visibility plaintext

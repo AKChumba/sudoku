@@ -24,7 +24,8 @@ if (env.APP_ENV === 'production') {
 
 const config: ExpoConfig = {
   name: 'Kitocha Sudoku',
-  slug: 'kitocha-sudoku',
+  slug: 'sudoku',
+  owner: 'alvankc',
   scheme: 'kitochasudoku',
   version: pkg.version,
   orientation: 'portrait',
@@ -80,6 +81,7 @@ const config: ExpoConfig = {
     './plugins/withReleaseSigning',
   ],
   extra: {
+    eas: { projectId: '855668fa-4f80-4991-8014-1b792165190a' },
     adUnits,
     privacyPolicyUrl: env.PRIVACY_POLICY_URL || '',
   },
