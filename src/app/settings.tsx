@@ -78,6 +78,7 @@ export default function SettingsScreen() {
   return (
     <Screen title={t('settings')}>
       <View>
+        <Row icon={icon('diamond-outline')} label={t('premium')} onPress={() => router.push('/premium')} />
         <Row icon={icon('stats-chart-outline')} label={t('stats')} onPress={() => router.push('/stats')} />
         <Row icon={icon('bulb-outline')} label={t('howTo')} onPress={() => router.push('/howto')} />
 

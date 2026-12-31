@@ -7,7 +7,8 @@ _Template. Fill in the bracketed fields, have it reviewed if you can, then host 
 **Contact:** [PRIVACY EMAIL]
 
 ## What stays on your device
-Your puzzles in progress, statistics, streaks and settings are stored only on your device. Sudoku has no accounts and Kitocha Games runs no server that receives this information. Uninstalling
+Your puzzles in progress, statistics, streaks and settings are stored only on your device. Sudoku has no accounts and Kitocha Games runs no server that receives this information. Premium is a subscription bought through Google Play, which processes the payment; we never receive your card or
+mobile money details. Uninstalling
 the app or clearing its data removes it. If Android backup is enabled on your device, Google may back
 up this data to your own Google account.
 

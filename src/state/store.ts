@@ -23,10 +23,12 @@ export type Settings = {
   autoRemoveNotes: boolean;
   smartNotes: boolean;
   hideUsedNumbers: boolean;
+  /** Accent colour; anything but blue needs Premium. */
+  colour: 'blue' | 'teal' | 'violet' | 'rose';
 };
 
 export const defaultSettings: Settings = {
-  theme: 'system',
+  theme: 'light',
   language: 'system',
   sound: true,
   vibration: true,
@@ -39,6 +41,7 @@ export const defaultSettings: Settings = {
   autoRemoveNotes: true,
   smartNotes: false,
   hideUsedNumbers: true,
+  colour: 'blue',
 };
 
 /** Slot "classic" holds the free-play game; every daily puzzle has its own date slot. */
@@ -50,6 +53,8 @@ type State = {
   games: Partial<Record<string, Game>>;
   records: GameRecord[];
   ads: AdHistory;
+  /** Cached Play entitlement; see premium/premium.ts. */
+  premium: boolean;
 };
 
 const KEYS = {
@@ -57,6 +62,7 @@ const KEYS = {
   games: 'kitocha.games',
   records: 'kitocha.records',
   ads: 'kitocha.ads',
+  premium: 'kitocha.premium',
 } as const;
 type Key = keyof typeof KEYS;
 
@@ -68,6 +74,7 @@ let state: State = {
   games: {},
   records: [],
   ads: emptyAdHistory,
+  premium: false,
 };
 
 const listeners = new Set<() => void>();
@@ -111,11 +118,12 @@ export async function hydrate() {
       return fallback;
     }
   };
-  const [settings, games, records, ads] = await Promise.all([
+  const [settings, games, records, ads, premium] = await Promise.all([
     read<Partial<Settings>>('settings', {}),
     read<State['games']>('games', {}),
     read<GameRecord[]>('records', []),
     read<Partial<AdHistory>>('ads', {}),
+    read<boolean>('premium', false),
   ]);
   state = {
     ready: true,
@@ -123,6 +131,7 @@ export async function hydrate() {
     games,
     records,
     ads: { ...emptyAdHistory, ...ads },
+    premium,
   };
   listeners.forEach((l) => l());
 }
@@ -138,6 +147,10 @@ export const useStore = <T>(select: (s: State) => T): T =>
 
 export const updateSettings = (patch: Partial<Settings>) =>
   set({ settings: { ...state.settings, ...patch } });
+
+export const setPremium = (premium: boolean) => {
+  if (premium !== state.premium) set({ premium });
+};
 
 const toRecord = (game: Game, outcome: Outcome): GameRecord => ({
   id: game.id,

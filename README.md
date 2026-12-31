@@ -1,26 +1,27 @@
 # Sudoku
 
-Offline-first Android Sudoku by Kitocha Games. No account, no server.
+A clean Sudoku game for Android that works offline.
 
-```powershell
+- Easy, Medium, Hard and Expert puzzles
+- A new daily puzzle, with streaks
+- Notes, undo, hints and statistics
+- Optional Premium subscription that removes ads
+
+## Run it
+
+```bash
 npm install
+npx expo start --go     # quick look in Expo Go (no ads or purchases)
+npm run android         # full app on a device or emulator
 npm test
-npm run android   # debug build on a connected device or emulator
 ```
 
-| Guide | |
-|---|---|
-| [docs/RELEASE.md](docs/RELEASE.md) | Signing and building the AAB |
-| [docs/ADMOB.md](docs/ADMOB.md) | Real ad IDs, consent, app-ads.txt |
-| [docs/PLAY_CHECKLIST.md](docs/PLAY_CHECKLIST.md) | Google Play submission and data safety |
-| [docs/PRIVACY_POLICY.md](docs/PRIVACY_POLICY.md) | Privacy policy template |
-| [docs/CHANGES.md](docs/CHANGES.md) | What changed and dependencies |
+## Guides
 
-Layout: `src/game` rules and puzzles · `src/app` screens · `src/ui` components · `src/ads` AdMob ·
-`src/state` storage · `scripts` asset, translation and licence generators · `tests`.
+- [Releasing](docs/RELEASING.md)
+- [Play Store checklist](docs/PLAY_CHECKLIST.md)
+- [Ads setup](docs/ADMOB.md)
 
-Built on [sudoku-apps](https://github.com/FinbertMDS/sudoku-apps) by Finbert Ngo, MIT licence.
+## Credits
 
-## Quick look in Expo Go
-`npx expo start --go`, then scan the QR code with Expo Go on an Android phone. Ads and consent are
-switched off there; use `npm run android` to test them.
+Built on [sudoku-apps](https://github.com/FinbertMDS/sudoku-apps) by Finbert Ngo. MIT licence, see [LICENSE](LICENSE).

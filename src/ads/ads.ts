@@ -68,7 +68,7 @@ export function preloadAds() {
 let starting = false;
 
 export async function initAds() {
-  if (!sdk || state.initialised || starting) return;
+  if (!sdk || state.initialised || starting || getState().premium) return;
   starting = true;
   try {
     try {
@@ -106,6 +106,7 @@ export async function showPrivacyOptions() {
 
 /** Resolves once the ad is closed, or at once if none is due or ready. */
 export function maybeShowInterstitial(): Promise<void> {
+  if (getState().premium) return Promise.resolve();
   const ad = interstitial.ad;
   if (!ad || !interstitial.loaded || !shouldShowInterstitial(getState().ads, Date.now())) {
     loadInterstitial();

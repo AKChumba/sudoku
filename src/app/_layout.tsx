@@ -10,6 +10,7 @@ import { AppState } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { initAds, preloadAds } from '../ads/ads';
+import { refreshPremium } from '../premium/premium';
 import { flush, hydrate, useStore } from '../state/store';
 import { useTheme } from '../ui/theme';
 
@@ -25,6 +26,7 @@ export default function Layout() {
     hydrate();
     const subscription = AppState.addEventListener('change', (status) => {
       if (status === 'active') {
+        refreshPremium();
         initAds();
         preloadAds();
       } else {
@@ -37,7 +39,8 @@ export default function Layout() {
   useEffect(() => {
     if (!show) return;
     SplashScreen.hideAsync().catch(() => {});
-    initAds();
+    // Ask Play first, so a returning Premium player never sees an ad.
+    refreshPremium().finally(initAds);
   }, [show]);
 
   if (!show) return null;

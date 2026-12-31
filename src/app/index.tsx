@@ -64,6 +64,7 @@ export default function Home() {
       <View style={styles.top}>
         <IconButton icon="settings-outline" label={t('settings')} onPress={() => router.push('/settings')} />
         <View style={styles.flex} />
+        <IconButton icon="diamond-outline" label={t('premium')} onPress={() => router.push('/premium')} />
         <IconButton icon="trophy-outline" label={t('stats')} onPress={() => router.push('/stats')} />
         <IconButton icon="help-circle-outline" label={t('howTo')} onPress={() => router.push('/howto')} />
       </View>

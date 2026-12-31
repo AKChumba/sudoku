@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { View } from 'react-native';
 
+import { useStore } from '../state/store';
 import { useAds } from './ads';
 import { AD_UNITS } from './config';
 import { sdk } from './sdk';
@@ -9,7 +10,8 @@ import { sdk } from './sdk';
 export function AdBanner() {
   const { initialised } = useAds();
   const [loaded, setLoaded] = useState(false);
-  if (!sdk || !initialised) return null;
+  const premium = useStore((s) => s.premium);
+  if (!sdk || !initialised || premium) return null;
   const { BannerAd, BannerAdSize } = sdk;
   return (
     <View style={{ alignItems: 'center', height: loaded ? undefined : 0, overflow: 'hidden' }}>

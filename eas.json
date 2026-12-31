@@ -9,6 +9,11 @@
       "environment": "preview",
       "android": { "buildType": "apk" }
     },
+    "testing": {
+      "autoIncrement": true,
+      "environment": "preview",
+      "android": { "buildType": "app-bundle" }
+    },
     "production": {
       "autoIncrement": true,
       "environment": "production",

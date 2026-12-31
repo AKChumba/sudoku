@@ -56,13 +56,13 @@ const config: ExpoConfig = {
     'expo-router',
     'expo-localization',
     'expo-font',
+    'expo-iap',
     [
       'expo-splash-screen',
       {
         image: './assets/images/splash.png',
         imageWidth: 220,
         backgroundColor: '#FFFFFF',
-        dark: { image: './assets/images/splash-dark.png', backgroundColor: '#141A23' },
       },
     ],
     ['expo-audio', { microphonePermission: false, recordAudioAndroid: false }],
@@ -84,6 +84,7 @@ const config: ExpoConfig = {
     eas: { projectId: '855668fa-4f80-4991-8014-1b792165190a' },
     adUnits,
     privacyPolicyUrl: env.PRIVACY_POLICY_URL || '',
+    termsUrl: env.TERMS_URL || '',
   },
 };
 

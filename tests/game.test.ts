@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { ownedPremium, savingVsWeekly } from '../src/premium/entitlement.ts';
 import { test } from 'node:test';
 import { emptyAdHistory, shouldShowInterstitial } from '../src/ads/policy.ts';
 import { generateDaily, dailyLevel } from '../src/game/daily.ts';
@@ -152,4 +153,16 @@ test('interstitials respect the frequency cap', () => {
   assert.ok(!shouldShowInterstitial({ ...ready, finishedSinceInterstitial: 1 }, now));
   assert.ok(!shouldShowInterstitial({ ...ready, lastInterstitialAt: now - 60_000 }, now));
   assert.ok(!shouldShowInterstitial({ ...ready, lastRewardedAt: now - 30_000 }, now));
+});
+
+test('only a completed premium purchase unlocks premium', () => {
+  const buy = (productId: string, purchaseState: string) => ({ productId, purchaseState });
+  assert.equal(ownedPremium([buy('premium', 'pending'), buy('other', 'purchased')]), undefined);
+  assert.ok(ownedPremium([buy('premium', 'purchased')]));
+});
+
+test('plan savings come from the real prices and never go negative', () => {
+  assert.equal(savingVsWeekly('yearly', 59.99, 2.99), 61);
+  assert.equal(savingVsWeekly('monthly', 20, 2.99), 0);
+  assert.equal(savingVsWeekly('yearly', 59.99, 0), 0);
 });

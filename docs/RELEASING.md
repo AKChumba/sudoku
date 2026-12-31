@@ -19,7 +19,7 @@ EAS holds the signing key and increases `versionCode`. Local builds are describe
    ```powershell
    npx eas-cli env:create --environment production --name ADMOB_APP_ID --value "ca-app-pub-..." --visibility plaintext
    ```
-   Names: `ADMOB_APP_ID`, `ADMOB_BANNER_ID`, `ADMOB_INTERSTITIAL_ID`, `ADMOB_REWARDED_ID`, `PRIVACY_POLICY_URL`.
+   Names: `ADMOB_APP_ID`, `ADMOB_BANNER_ID`, `ADMOB_INTERSTITIAL_ID`, `ADMOB_REWARDED_ID`, `PRIVACY_POLICY_URL`, `TERMS_URL`.
 4. **Signing key**: `npx eas-cli credentials -p android` → production → let EAS generate a keystore.
 5. **GitHub secret**: create an access token on expo.dev, then `gh secret set EXPO_TOKEN -R AKChumba/sudoku`.
 6. **Play Console**: create the app (`com.kitochagames.sudoku`) and complete [PLAY_CHECKLIST.md](PLAY_CHECKLIST.md).
@@ -27,6 +27,17 @@ EAS holds the signing key and increases `versionCode`. Local builds are describe
    the Console. Google requires this once before the API can upload.
 8. **Submission key**: in Play Console give the service account used for Hymnal access to this app, then
    `npx eas-cli credentials -p android` → Google Service Account Key for Play Store Submissions → upload the JSON.
+
+## While AdMob is waiting for approval
+
+The `testing` profile builds a signed bundle with Google's **test ads**, for internal and closed testing only.
+Never promote one of these builds to production.
+
+```powershell
+npx eas-cli build --platform android --profile testing
+```
+
+Run `npx eas-cli credentials -p android` first and let EAS generate the keystore, then upload the `.aab` by hand.
 
 ## Each release
 

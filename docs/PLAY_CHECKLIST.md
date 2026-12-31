@@ -48,6 +48,14 @@ https://developers.google.com/admob/android/privacy/play-data-disclosure
 - Users can request deletion: answer to match your privacy policy and contact process
 - Game progress stored only on the device is not "collected"
 
+## Premium (subscription)
+- [ ] Payments profile (merchant account) set up in Play Console
+- [ ] Upload a build to a testing track first; subscriptions cannot be created before that
+- [ ] Monetise → Subscriptions → create `premium` (the ID cannot be changed)
+- [ ] Add base plans `weekly`, `monthly` and `yearly` (auto-renewing), set prices, activate each
+- [ ] Publish the terms (`docs/TERMS.md`) and privacy policy, set `TERMS_URL` and `PRIVACY_POLICY_URL`
+- [ ] Licence testing: subscribe, restore and cancel once
+
 ## Release
 - [ ] Internal testing first, then closed testing, then production with a staged rollout
 - [ ] Watch Android vitals and AdMob policy centre after launch

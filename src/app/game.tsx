@@ -25,6 +25,7 @@ export default function GameScreen() {
   const settings = useStore((s) => s.settings);
   const game = useStore((s) => s.games[slot]);
   const { rewardedReady } = useAds();
+  const premium = useStore((s) => s.premium);
 
   const [selected, setSelected] = useState<Pos | null>(null);
   const [noteMode, setNoteMode] = useState(false);
@@ -113,6 +114,7 @@ export default function GameScreen() {
   const onHint = () => {
     if (!game) return;
     if (!selected || !Session.canHint(game, selected)) return setMessage('selectCell');
+    if (premium && game.hintsLeft <= 0) return apply((g) => Session.applyHint(Session.grantHint(g), selected, rules));
     if (game.hintsLeft <= 0) {
       setAdFailed(false);
       return setHintOffer(true);
@@ -206,7 +208,7 @@ export default function GameScreen() {
           selected ? apply((g) => Session.erase(g, selected, rules)) : setMessage('selectCell'),
         )}
         {tool('pencil-outline', t('notes'), () => setNoteMode((n) => !n), noteMode)}
-        {tool('lightbulb-on-outline', t('hint'), onHint, false, String(shown.hintsLeft))}
+        {tool('lightbulb-on-outline', t('hint'), onHint, false, premium ? '∞' : String(shown.hintsLeft))}
       </View>
       <View style={[styles.pad, { backgroundColor: theme.soft }]}>
         {DIGITS.map((digit) => {
@@ -283,10 +285,14 @@ export default function GameScreen() {
       <Dialog
         visible={game?.status === 'outOfLives' && focused && !paused}
         title={t('outOfLives')}
-        body={rewardedReady ? t('outOfLivesBody') : t('outOfLivesOffline')}
+        body={premium ? t('premiumContinue') : rewardedReady ? t('outOfLivesBody') : t('outOfLivesOffline')}
         onDismiss={() => router.dismissTo('/')}>
-        {rewardedReady && (
-          <Button label={t('watchAd')} icon="play-circle-outline" onPress={() => watchForReward(Session.grantExtraLife)} />
+        {premium ? (
+          <Button label={t('resume')} icon="play" onPress={() => apply(Session.grantExtraLife)} />
+        ) : (
+          rewardedReady && (
+            <Button label={t('watchAd')} icon="play-circle-outline" onPress={() => watchForReward(Session.grantExtraLife)} />
+          )
         )}
         <Button label={t('endGame')} variant="secondary" onPress={endAsLost} />
       </Dialog>

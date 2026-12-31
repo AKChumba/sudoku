@@ -219,7 +219,7 @@ export function Screen({
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bg }}>
       {banner && <AdBanner />}
-      {title && (
+      {title !== undefined && (
         <View style={styles.header}>
           <IconButton icon="chevron-back" label={t('back')} onPress={() => router.back()} />
           <Txt display size={22}>

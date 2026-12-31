@@ -42,11 +42,32 @@ const dark: Theme = {
   conflict: '#5C2E33',
 };
 
+export const COLOURS = ['blue', 'teal', 'violet', 'rose'] as const;
+export type Colour = (typeof COLOURS)[number];
+
+type Tint = Pick<Theme, 'primary' | 'soft' | 'same' | 'selected'>;
+const TINTS: Record<Exclude<Colour, 'blue'>, { light: Tint; dark: Tint }> = {
+  teal: {
+    light: { primary: '#0F8A7E', soft: '#E9F6F4', same: '#CDEBE7', selected: '#A9DDD6' },
+    dark: { primary: '#4FC7B8', soft: '#1C3134', same: '#1F4A47', selected: '#22665F' },
+  },
+  violet: {
+    light: { primary: '#7257C9', soft: '#F1EEFB', same: '#E2DAF8', selected: '#CDC0F2' },
+    dark: { primary: '#A993EE', soft: '#29263F', same: '#3A3262', selected: '#4D3F87' },
+  },
+  rose: {
+    light: { primary: '#C8487A', soft: '#FBEDF3', same: '#F8D6E4', selected: '#F1BBD1' },
+    dark: { primary: '#EE86AE', soft: '#372531', same: '#57304A', selected: '#7A3C5E' },
+  },
+};
+
 export function useTheme(): Theme {
+  const colour = useStore((s) => (s.premium ? s.settings.colour : 'blue'));
   const system = useColorScheme();
   const preference = useStore((s) => s.settings.theme);
   const scheme = preference === 'system' ? system : preference;
-  return scheme === 'dark' ? dark : light;
+  const base = scheme === 'dark' ? dark : light;
+  return colour === 'blue' ? base : { ...base, ...TINTS[colour][base.dark ? 'dark' : 'light'] };
 }
 
 /** Android ignores fontWeight on a custom font, so each weight is its own family. */
