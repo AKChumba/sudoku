@@ -58,7 +58,7 @@ type State = {
 };
 
 const KEYS = {
-  settings: 'kitocha.settings',
+  settings: 'kitocha.settings.v2',
   games: 'kitocha.games',
   records: 'kitocha.records',
   ads: 'kitocha.ads',
