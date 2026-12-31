@@ -36,7 +36,7 @@ export default function Daily() {
   };
 
   return (
-    <Screen title={t('daily')} banner>
+    <Screen title={t('daily')} banner tabs>
       <View style={styles.row}>
         {[
           [t('streak'), streak.current],

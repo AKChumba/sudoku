@@ -48,7 +48,7 @@ different but their solving patterns repeat. A larger puzzle bank would fix this
 | sudoku-gen | Puzzles |
 | expo-audio, expo-haptics | Sound and vibration |
 | expo-localization | Device language |
-| expo-font, @expo-google-fonts/fraunces, @expo/vector-icons | Typeface and icons |
+| expo-font, @expo-google-fonts/montserrat, @expo/vector-icons | Typeface and icons |
 | expo-splash-screen, expo-status-bar, expo-system-ui, expo-constants, expo-build-properties | Android configuration |
 
 Full licence texts are in the app under Settings → Open-source licences.

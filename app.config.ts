@@ -23,7 +23,7 @@ if (env.APP_ENV === 'production') {
 }
 
 const config: ExpoConfig = {
-  name: 'Kitocha Sudoku',
+  name: 'Sudoku',
   slug: 'sudoku',
   owner: 'alvankc',
   scheme: 'kitochasudoku',
@@ -39,7 +39,7 @@ const config: ExpoConfig = {
     adaptiveIcon: {
       foregroundImage: './assets/images/adaptive-foreground.png',
       monochromeImage: './assets/images/adaptive-monochrome.png',
-      backgroundColor: '#0F5E5A',
+      backgroundColor: '#4A90E2',
     },
     permissions: ['android.permission.VIBRATE'],
     blockedPermissions: [
@@ -61,8 +61,8 @@ const config: ExpoConfig = {
       {
         image: './assets/images/splash.png',
         imageWidth: 220,
-        backgroundColor: '#F6F1E7',
-        dark: { image: './assets/images/splash-dark.png', backgroundColor: '#10181D' },
+        backgroundColor: '#FFFFFF',
+        dark: { image: './assets/images/splash-dark.png', backgroundColor: '#141A23' },
       },
     ],
     ['expo-audio', { microphonePermission: false, recordAudioAndroid: false }],

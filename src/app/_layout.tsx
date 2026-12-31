@@ -1,4 +1,7 @@
-import { Fraunces_600SemiBold, useFonts } from '@expo-google-fonts/fraunces';
+import { Montserrat_400Regular } from '@expo-google-fonts/montserrat/400Regular';
+import { Montserrat_600SemiBold } from '@expo-google-fonts/montserrat/600SemiBold';
+import { Montserrat_700Bold } from '@expo-google-fonts/montserrat/700Bold';
+import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -15,7 +18,7 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 export default function Layout() {
   const theme = useTheme();
   const ready = useStore((s) => s.ready);
-  const [fontsLoaded, fontError] = useFonts({ Fraunces_600SemiBold });
+  const [fontsLoaded, fontError] = useFonts({ Montserrat_400Regular, Montserrat_600SemiBold, Montserrat_700Bold });
   const show = ready && (fontsLoaded || !!fontError);
 
   useEffect(() => {

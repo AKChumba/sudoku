@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { arePeers, DIGITS, findConflicts, type Pos } from '../game/engine';
 import { isGiven, type Game } from '../game/session';
 import type { Settings } from '../state/store';
-import { DISPLAY_FONT, useTheme } from './theme';
+import { FONT, useTheme } from './theme';
 
 const BOXES = [0, 1, 2];
 
@@ -58,7 +58,7 @@ function BoardView({
             allowFontScaling={false}
             style={{
               fontSize: cell * 0.62,
-              fontFamily: given ? DISPLAY_FONT : undefined,
+              fontFamily: given ? FONT.semi : FONT.regular,
               color: wrong ? theme.danger : given ? theme.ink : theme.primary,
               // Errors are also underlined, so they do not rely on colour alone.
               textDecorationLine: wrong ? 'underline' : 'none',
@@ -80,7 +80,7 @@ function BoardView({
                     fontSize: cell * 0.23,
                     lineHeight: cell * 0.31,
                     color: d === selectedValue ? theme.ink : theme.muted,
-                    fontWeight: d === selectedValue ? '800' : '500',
+                    fontFamily: d === selectedValue ? FONT.bold : FONT.regular,
                   }}>
                   {notes.includes(d) ? d : ''}
                 </Text>
@@ -124,7 +124,7 @@ export const Board = memo(
 );
 
 const styles = StyleSheet.create({
-  board: { borderWidth: 2, borderRadius: 8, overflow: 'hidden' },
+  board: { borderWidth: 2, borderRadius: 16, overflow: 'hidden' },
   band: { flex: 1 },
   bandGap: { borderTopWidth: 2, borderColor: 'transparent' },
   row: { flex: 1, flexDirection: 'row' },

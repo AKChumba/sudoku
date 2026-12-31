@@ -29,7 +29,7 @@ export default function Stats() {
   const peak = Math.max(1, ...week.map((d) => d.count));
 
   return (
-    <Screen title={t('stats')} banner>
+    <Screen title={t('stats')} banner tabs>
       <View style={styles.row}>
         {[
           [t('streak'), streak.current],

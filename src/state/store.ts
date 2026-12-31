@@ -188,6 +188,14 @@ export function startClassic(level: Level) {
   set({ games: { ...state.games, classic: game }, records });
 }
 
+/** Starts the current free-play puzzle again from its givens. */
+export function restartClassic() {
+  const old = state.games.classic;
+  if (!old) return;
+  const records = old.touched ? addRecord(old, old.status === 'outOfLives' ? 'lost' : 'abandoned') : state.records;
+  set({ games: { ...state.games, classic: createGame(newId(), old.level, null, old) }, records });
+}
+
 export function openDaily(date: string): Slot {
   if (!state.games[date]) {
     const game = createGame(newId(), dailyLevel(date), date, generateDaily(date));

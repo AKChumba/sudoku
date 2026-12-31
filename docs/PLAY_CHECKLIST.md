@@ -15,7 +15,7 @@
       sound and vibration, dark theme, a tablet
 
 ## Store listing
-- [ ] App name: Kitocha Sudoku
+- [ ] App name: Sudoku
 - [ ] Short description (80 characters): _Classic Sudoku with daily puzzles, notes and stats. Plays offline._
 - [ ] Full description
 - [ ] Icon: `store/play-icon-512.png`

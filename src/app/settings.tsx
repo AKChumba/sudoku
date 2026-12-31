@@ -6,7 +6,7 @@ import { Linking, StyleSheet, Switch, View } from 'react-native';
 import { showPrivacyOptions, useAds } from '../ads/ads';
 import { useT, type Key } from '../i18n';
 import { resetProgress, updateSettings, useStore, type Settings } from '../state/store';
-import { Button, Card, Dialog, Screen, Txt } from '../ui/components';
+import { Button, Dialog, Icon, Row, Screen, Txt, type IconName } from '../ui/components';
 import { Segmented } from '../ui/Segmented';
 import { useTheme } from '../ui/theme';
 
@@ -25,6 +25,20 @@ const GAMEPLAY: Toggle[] = [
   'hideUsedNumbers',
 ];
 
+const TOGGLE_ICONS: Record<Toggle, IconName> = {
+  sound: 'volume-medium-outline',
+  vibration: 'phone-portrait-outline',
+  timer: 'time-outline',
+  mistakeLimit: 'heart-outline',
+  autoCheck: 'close-circle-outline',
+  highlightAreas: 'grid-outline',
+  highlightSame: 'copy-outline',
+  highlightConflicts: 'alert-circle-outline',
+  autoRemoveNotes: 'sparkles-outline',
+  smartNotes: 'pencil-outline',
+  hideUsedNumbers: 'eye-off-outline',
+};
+
 export default function SettingsScreen() {
   const t = useT();
   const theme = useTheme();
@@ -33,16 +47,15 @@ export default function SettingsScreen() {
   const [confirming, setConfirming] = useState(false);
   const policyUrl: string | undefined = Constants.expoConfig?.extra?.privacyPolicyUrl;
 
-  const toggles = (title: Key, keys: Toggle[]) => (
-    <Card>
-      <Txt display size={20}>
-        {t(title)}
-      </Txt>
-      {keys.map((key) => (
-        <View key={key} style={styles.row}>
-          <View style={styles.flex}>
-            <Txt>{t(key as Key)}</Txt>
-          </View>
+  const icon = (name: IconName) => <Icon name={name} size={22} color={theme.ink} />;
+
+  const toggles = (keys: Toggle[]) =>
+    keys.map((key) => (
+      <Row
+        key={key}
+        icon={icon(TOGGLE_ICONS[key])}
+        label={t(key as Key)}
+        right={
           <Switch
             accessibilityLabel={t(key as Key)}
             value={settings[key]}
@@ -50,53 +63,69 @@ export default function SettingsScreen() {
             trackColor={{ true: theme.primary, false: theme.line }}
             thumbColor={theme.surface}
           />
-        </View>
-      ))}
-    </Card>
+        }
+      />
+    ));
+
+  const heading = (key: Key) => (
+    <View style={styles.heading}>
+      <Txt size={13} muted bold>
+        {t(key)}
+      </Txt>
+    </View>
   );
 
   return (
     <Screen title={t('settings')}>
-      <Card>
-        <Txt display size={20}>
-          {t('appearance')}
-        </Txt>
-        <Segmented
-          value={settings.theme}
-          onChange={(value) => updateSettings({ theme: value })}
-          options={(['system', 'light', 'dark'] as const).map((v) => ({ value: v, label: t(v) }))}
-        />
-        <Txt bold>{t('language')}</Txt>
-        <Segmented
-          value={settings.language}
-          onChange={(value) => updateSettings({ language: value })}
-          options={[
-            { value: 'system', label: t('system') },
-            { value: 'en', label: 'English' },
-            { value: 'ja', label: '日本語' },
-            { value: 'vi', label: 'Tiếng Việt' },
-          ]}
-        />
-      </Card>
+      <View>
+        <Row icon={icon('stats-chart-outline')} label={t('stats')} onPress={() => router.push('/stats')} />
+        <Row icon={icon('bulb-outline')} label={t('howTo')} onPress={() => router.push('/howto')} />
 
-      {toggles('feedback', SOUND)}
-      {toggles('gameplay', GAMEPLAY)}
+        {heading('appearance')}
+        <View style={styles.pickers}>
+          <Segmented
+            value={settings.theme}
+            onChange={(value) => updateSettings({ theme: value })}
+            options={(['system', 'light', 'dark'] as const).map((v) => ({ value: v, label: t(v) }))}
+          />
+          <Txt bold>{t('language')}</Txt>
+          <Segmented
+            value={settings.language}
+            onChange={(value) => updateSettings({ language: value })}
+            options={[
+              { value: 'system', label: t('system') },
+              { value: 'en', label: 'English' },
+              { value: 'ja', label: '日本語' },
+              { value: 'vi', label: 'Tiếng Việt' },
+            ]}
+          />
+        </View>
 
-      <Card>
-        <Txt display size={20}>
-          {t('privacy')}
-        </Txt>
-        <Txt muted>{t('privacySummary')}</Txt>
+        {heading('feedback')}
+        {toggles(SOUND)}
+        {heading('gameplay')}
+        {toggles(GAMEPLAY)}
+
+        {heading('privacy')}
+        <View style={styles.pickers}>
+          <Txt size={13} muted>
+            {t('privacySummary')}
+          </Txt>
+        </View>
         {policyUrl ? (
-          <Button label={t('privacyPolicy')} variant="secondary" onPress={() => Linking.openURL(policyUrl).catch(() => {})} />
+          <Row
+            icon={icon('shield-checkmark-outline')}
+            label={t('privacyPolicy')}
+            onPress={() => Linking.openURL(policyUrl).catch(() => {})}
+          />
         ) : null}
-        {privacyOptions && <Button label={t('adChoices')} variant="secondary" onPress={showPrivacyOptions} />}
-        <Button label={t('licences')} variant="plain" onPress={() => router.push('/licences')} />
-        <Button label={t('reset')} variant="plain" onPress={() => setConfirming(true)} />
-      </Card>
+        {privacyOptions && <Row icon={icon('options-outline')} label={t('adChoices')} onPress={showPrivacyOptions} />}
+        <Row icon={icon('document-text-outline')} label={t('licences')} onPress={() => router.push('/licences')} />
+        <Row icon={icon('trash-outline')} label={t('reset')} onPress={() => setConfirming(true)} />
+      </View>
 
       <Txt size={12} muted center>
-        Kitocha Sudoku {Constants.expoConfig?.version} · © Kitocha Games
+        Sudoku {Constants.expoConfig?.version}
       </Txt>
 
       <Dialog visible={confirming} title={t('reset')} body={t('resetBody')} onDismiss={() => setConfirming(false)}>
@@ -114,6 +143,6 @@ export default function SettingsScreen() {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44 },
-  flex: { flex: 1 },
+  heading: { paddingTop: 22, paddingBottom: 6 },
+  pickers: { gap: 8, paddingBottom: 8 },
 });

@@ -1,5 +1,6 @@
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ComponentProps } from 'react';
 import { AppState, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -10,9 +11,9 @@ import { formatTime, levelStats } from '../game/stats';
 import { useT, type Key } from '../i18n';
 import { finishGame, getState, saveGame, startClassic, useStore } from '../state/store';
 import { Board } from '../ui/Board';
-import { Button, Dialog, Icon, IconButton, Txt, type IconName } from '../ui/components';
+import { Button, Dialog, IconButton, Txt } from '../ui/components';
 import { feedback } from '../ui/feedback';
-import { DISPLAY_FONT, useTheme } from '../ui/theme';
+import { FONT, useTheme } from '../ui/theme';
 
 type Result = { game: Session.Game; won: boolean; newBest: boolean };
 
@@ -161,18 +162,18 @@ export default function GameScreen() {
   const noteBlocked = (digit: number) =>
     noteMode && settings.smartNotes && !!selected && !candidates(shown.board, selected).includes(digit);
 
-  const tool = (icon: IconName, label: string, onPress: () => void, active = false, badge?: string) => (
+  const tool = (icon: ComponentProps<typeof MaterialCommunityIcons>['name'], label: string, onPress: () => void, active = false, badge?: string) => (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={badge ? `${label}, ${badge}` : label}
       accessibilityState={{ selected: active }}
       style={({ pressed }) => [styles.tool, pressed && { opacity: 0.5 }]}>
-      <View style={[styles.toolIcon, { backgroundColor: active ? theme.primary : theme.surface, borderColor: theme.line }]}>
-        <Icon name={icon} size={24} color={active ? theme.onPrimary : theme.ink} />
+      <View style={[styles.toolIcon, { backgroundColor: active ? theme.primary : theme.soft }]}>
+        <MaterialCommunityIcons name={icon} size={26} color={active ? theme.onPrimary : theme.ink} />
         {badge !== undefined && (
-          <View style={[styles.badge, { backgroundColor: theme.accent }]}>
-            <Text style={styles.badgeText}>{badge}</Text>
+          <View style={[styles.badge, { backgroundColor: theme.primary }]}>
+            <Text style={[styles.badgeText, { color: theme.onPrimary }]}>{badge}</Text>
           </View>
         )}
       </View>
@@ -200,14 +201,14 @@ export default function GameScreen() {
   const controls = (
     <View style={[styles.controls, { width: landscape ? Math.min(width - boardSize - 48, 420) : boardSize }]}>
       <View style={styles.tools}>
-        {tool('arrow-undo', t('undo'), () => apply(Session.undo))}
-        {tool('backspace-outline', t('erase'), () =>
+        {tool('undo', t('undo'), () => apply(Session.undo))}
+        {tool('eraser', t('erase'), () =>
           selected ? apply((g) => Session.erase(g, selected, rules)) : setMessage('selectCell'),
         )}
-        {tool('pencil', t('notes'), () => setNoteMode((n) => !n), noteMode)}
-        {tool('bulb-outline', t('hint'), onHint, false, String(shown.hintsLeft))}
+        {tool('pencil-outline', t('notes'), () => setNoteMode((n) => !n), noteMode)}
+        {tool('lightbulb-on-outline', t('hint'), onHint, false, String(shown.hintsLeft))}
       </View>
-      <View style={styles.pad}>
+      <View style={[styles.pad, { backgroundColor: theme.soft }]}>
         {DIGITS.map((digit) => {
           const used = settings.hideUsedNumbers && placed(digit) === 9;
           const disabled = used || noteBlocked(digit);
@@ -221,10 +222,10 @@ export default function GameScreen() {
               style={({ pressed }) => [
                 styles.key,
                 landscape && styles.keyLandscape,
-                { backgroundColor: theme.surface, borderColor: theme.line, opacity: used ? 0 : disabled ? 0.3 : 1 },
+                { opacity: used ? 0 : disabled ? 0.3 : 1 },
                 pressed && { backgroundColor: theme.same },
               ]}>
-              <Text allowFontScaling={false} style={{ fontSize: 28, color: theme.primary, fontFamily: DISPLAY_FONT }}>
+              <Text allowFontScaling={false} style={{ fontSize: 28, color: theme.primary, fontFamily: FONT.regular }}>
                 {digit}
               </Text>
             </Pressable>
@@ -239,7 +240,7 @@ export default function GameScreen() {
       <View style={styles.header}>
         <IconButton icon="chevron-back" label={t('back')} onPress={() => router.dismissTo('/')} />
         <Txt display size={20}>
-          {shown.daily ?? 'Kitocha Sudoku'}
+          {shown.daily ?? 'Sudoku'}
         </Txt>
         <IconButton icon="pause" label={t('pause')} onPress={() => setPaused(true)} />
       </View>
@@ -342,11 +343,11 @@ const styles = StyleSheet.create({
   controls: { gap: 16 },
   tools: { flexDirection: 'row', justifyContent: 'space-around' },
   tool: { alignItems: 'center', gap: 4, minWidth: 64 },
-  toolIcon: { width: 52, height: 52, borderRadius: 26, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  toolIcon: { width: 54, height: 54, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   badge: { position: 'absolute', top: -2, right: -4, minWidth: 20, height: 20, borderRadius: 10, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
-  badgeText: { fontSize: 11, fontWeight: '800', color: '#1C2A33' },
-  pad: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 4 },
-  key: { flexGrow: 1, flexBasis: 0, minHeight: 56, borderRadius: 10, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  badgeText: { fontSize: 11, fontFamily: FONT.bold },
+  pad: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 2, borderRadius: 14, padding: 4 },
+  key: { flexGrow: 1, flexBasis: 0, minHeight: 56, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   keyLandscape: { flexBasis: '30%' },
   summary: { flexDirection: 'row', justifyContent: 'space-around' },
 });

@@ -1,4 +1,4 @@
-# Kitocha Sudoku
+# Sudoku
 
 Offline-first Android Sudoku by Kitocha Games. No account, no server.
 

@@ -1,4 +1,4 @@
-# Privacy Policy for Kitocha Sudoku
+# Privacy Policy for Sudoku
 
 _Template. Fill in the bracketed fields, have it reviewed if you can, then host it at a public URL._
 
@@ -7,8 +7,7 @@ _Template. Fill in the bracketed fields, have it reviewed if you can, then host 
 **Contact:** [PRIVACY EMAIL]
 
 ## What stays on your device
-Your puzzles in progress, statistics, streaks and settings are stored only on your device. Kitocha
-Sudoku has no accounts and Kitocha Games runs no server that receives this information. Uninstalling
+Your puzzles in progress, statistics, streaks and settings are stored only on your device. Sudoku has no accounts and Kitocha Games runs no server that receives this information. Uninstalling
 the app or clearing its data removes it. If Android backup is enabled on your device, Google may back
 up this data to your own Google account.
 
@@ -30,7 +29,7 @@ See how Google uses this data: https://policies.google.com/technologies/partner-
 - The game is fully playable offline, where no ads are requested.
 
 ## Children
-Kitocha Sudoku is intended for people aged 13 and over and is not directed at children. We do not
+Sudoku is intended for people aged 13 and over and is not directed at children. We do not
 knowingly collect personal information from children. Contact us if you believe a child has provided it.
 
 ## Your rights
