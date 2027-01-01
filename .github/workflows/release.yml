@@ -6,10 +6,15 @@ on:
     tags: ['v*']
   workflow_dispatch:
     inputs:
+      profile:
+        description: testing uses test ads (never promote it to production)
+        type: choice
+        options: [testing, production]
+        default: testing
       submit:
         description: Submit to Google Play after the build
         type: boolean
-        default: true
+        default: false
 
 concurrency:
   group: release
@@ -35,7 +40,7 @@ jobs:
         run: >
           eas build
           --platform android
-          --profile production
+          --profile ${{ inputs.profile || 'production' }}
           --non-interactive
           --wait
           ${{ (github.event_name == 'push' || inputs.submit) && '--auto-submit' || '' }}

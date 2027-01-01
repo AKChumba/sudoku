@@ -2,7 +2,8 @@
 
 - `ci.yml`: typecheck and tests on every push to `main` and on pull requests.
 - `preview.yml`: run by hand; builds a test APK (test ads) on EAS.
-- `release.yml`: push a tag `v*` (or run by hand); builds the signed AAB and submits it to the closed testing track.
+- `release.yml`: push a tag `v*` to build `production` and submit to the closed testing track. Run by hand to choose
+  `testing` or `production`, and whether to submit (off by default).
 
 EAS holds the signing key and increases `versionCode`. Local builds are described in [RELEASE.md](RELEASE.md).
 
