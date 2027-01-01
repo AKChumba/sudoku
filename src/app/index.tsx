@@ -131,7 +131,7 @@ export default function Home() {
         />
       )}
       <Button label={t('newGame')} onPress={() => setPicking(true)} />
-      <Button label={t('howTo')} variant="secondary" onPress={() => router.push('/howto')} />
+      {!current && <Button label={t('howTo')} variant="secondary" onPress={() => router.push('/howto')} />}
 
       <Sheet visible={picking} title={t('newGame')} onDismiss={() => setPicking(false)}>
         {current?.touched && (

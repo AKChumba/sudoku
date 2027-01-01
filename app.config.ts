@@ -73,7 +73,12 @@ const config: ExpoConfig = {
           targetSdkVersion: 36,
           enableMinifyInReleaseBuilds: true,
           enableShrinkResourcesInReleaseBuilds: true,
-          extraProguardRules: '-keep class com.google.android.gms.internal.consent_sdk.** { *; }',
+          extraProguardRules: [
+            '-keep class com.google.android.gms.internal.consent_sdk.** { *; }',
+            // R8 otherwise strips the constructor Room creates reflectively; WorkManager
+            // (used by the ads SDK) then crashes the app on launch.
+            '-keep class * extends androidx.room.RoomDatabase { <init>(); }',
+          ].join('\n'),
         },
       },
     ],
